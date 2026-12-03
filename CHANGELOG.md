@@ -4,8 +4,15 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
-- Public demo on GitHub Pages (`demo/`): the whole kit, the sales example, invoice, landing pages and mail templates.
+- The look without Vue: `docs/PLAIN.md`, `examples/plain`, `assets/js/glass/lite.js` (appearance and a few data attributes), plain-HTML styles (switch, radio group, tabs as links, `details` accordion, `dialog` sheet, table, pager).
+- Yii2: layout `@rapttor/glass/views/layout` and `rapttor\glass\Config` (`form()`, `grid()`, `pager()`) for the core widgets.
+- Public demo on GitHub Pages (`demo/`): the whole kit, the sales example, invoice, landing pages and mail templates, and the plain example.
+
+### Changed
+- Starting appearance and pictures moved to `defaults.js`, shared by `app.js` and `lite.js`.
 
 ### Fixed
 - A link styled as a button centres its text.

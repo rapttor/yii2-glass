@@ -4,7 +4,7 @@ The Rapttor look: refractive glass over a picture, light and dark, mobile first.
 helper, mega menu, phone bar, search, settings) and Vue 3 components, including panels, docks, forms, data, charts and knobs.
 JavaScript needs no build step. Versions follow SemVer, see the CHANGELOG.
 
-**Live demo: https://rapttor.github.io/yii2-glass/** (source in `demo/`, sample data only).
+**Live demo: https://rapttor.github.io/yii2-glass/** (source in `demo/`, sample data only). Plain HTML, no Vue: https://rapttor.github.io/yii2-glass/examples/plain/
 
 The `assets/` folder has no PHP in it: Yii2 apps use it through this package, static and PWA apps can serve it as it is.
 
@@ -41,6 +41,11 @@ createGlassApp({
 ```
 
 With `rapttor/yii2-themes` registered as `themes`, the page carries the visitor's colour set.
+
+## Without Vue
+
+Server-rendered pages get the same look with plain HTML and `assets/js/glass/lite.js` (appearance only). Yii2: `$this->layout = '@rapttor/glass/views/layout'`, and `rapttor\glass\Config::form()`, `::grid()` for the core widgets.
+Recipes for every component: `docs/PLAIN.md`. Example: `examples/plain/index.html`.
 
 ## Panels and docks
 

@@ -7,6 +7,12 @@
 3. `createGlassApp({nav, pages, brand, storage})`. A page is a component with one root `<div class="page">`, prop `sub`, emits `sub`; the address is `#page/sub`.
 4. Never edit files of this package inside an app. Add a component to the app, or change the package.
 
+## No Vue? Plain pages
+
+A normal Yii2 page (landing, forms, lists, reports) is plain HTML in the glass look: `docs/PLAIN.md`. Use `$this->layout = '@rapttor/glass/views/layout'`,
+`Config::form()` / `Config::grid()` for the core widgets, the markup recipes, native elements (`details`, `dialog`). Do not load Bootstrap CSS on those pages, and do not
+write another component kit: needs beyond the recipes (drag and drop, panels, charts, editors) mean a Vue page.
+
 ## The look every screen keeps
 
 1. Layers: picture, veil, holders (frosted sections), cards or panels. No page or container background colour.

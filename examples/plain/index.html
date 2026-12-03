@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- The glass look with plain HTML: no Vue, no build step. Serve the package root and open /examples/plain/. Recipes: docs/PLAIN.md -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Glass, plain HTML</title>
+    <link rel="stylesheet" href="../../assets/css/glass.css">
+</head>
+<body class="v4 v5" data-scheme="dark">
+<div class="v4__bg" aria-hidden="true"></div>
+<div class="v4__veil" aria-hidden="true"></div>
+
+<div class="shell6 wide mini">
+<div class="col5">
+    <header class="top5">
+        <div class="top5__l">
+            <a class="brand6" href="./"><span class="logo5">A</span><span class="brand6__t">Acme</span></a>
+            <nav class="glass-nav" aria-label="Main"><div class="seg plain"><a href="./" aria-current="page">Orders</a><a href="#form">Form</a><a href="#table">Table</a></div></nav>
+        </div>
+        <div class="top5__a"><button type="button" class="icon-btn" data-glass-flip aria-label="Light mode"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+    </header>
+
+    <div class="glass-flash" role="status"><div class="toast">Order 1041 saved</div></div>
+
+    <main class="main5"><div class="page">
+
+        <section class="holder">
+            <header class="holder__h"><div><h3>Orders today</h3><p>A holder is a frosted section; cards sit inside it.</p></div>
+                <div class="holder__a"><button type="button" class="btn" data-glass-open="#sheet">Open a sheet</button><a class="btn primary" href="#form">New order</a></div></header>
+            <div class="grid kpis">
+                <div class="gcard stat"><div class="stat__t"><small>Revenue</small></div><b class="big">$12.4k</b><span class="badge b-g">+8%</span></div>
+                <div class="gcard stat"><div class="stat__t"><small>Orders</small></div><b class="big">38</b><span class="badge b-y">3 late</span></div>
+                <div class="gcard stat"><div class="stat__t"><small>Conversion</small></div><b class="big">5.4%</b><div class="prog"><i style="width:54%"></i></div></div>
+                <div class="gcard stat"><div class="stat__t"><small>Open tickets</small></div><b class="big">7</b><span class="badge b-r">2 urgent</span></div>
+            </div>
+            <div class="chips"><a class="chip on" href="#">All</a><a class="chip" href="#">Open</a><a class="chip" href="#">Paid</a><a class="chip" href="#">Late</a></div>
+        </section>
+
+        <section class="holder" id="table">
+            <header class="holder__h"><div><h3>Table</h3><p>A plain table in a scrolling wrapper.</p></div></header>
+            <div class="gtable-wrap"><table class="gtable">
+                <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr></thead>
+                <tbody>
+                    <tr><td>1041</td><td><span class="av" style="width:26px;height:26px;font-size:9px;--h:210">NW</span> Northwind</td><td><span class="badge b-b">Open</span></td><td class="num">$1,280.00</td></tr>
+                    <tr><td>1042</td><td><span class="av" style="width:26px;height:26px;font-size:9px;--h:150">FA</span> Fabrikam</td><td><span class="badge b-g">Paid</span></td><td class="num">$310.00</td></tr>
+                    <tr><td>1043</td><td><span class="av" style="width:26px;height:26px;font-size:9px;--h:20">CO</span> Contoso</td><td><span class="badge b-r">Late</span></td><td class="num">$975.00</td></tr>
+                </tbody></table></div>
+        </section>
+
+        <section class="holder" id="form">
+            <header class="holder__h"><div><h3>Form</h3><p>Fields, switches, radios and a slider.</p></div></header>
+            <form class="form" onsubmit="return false">
+                <div class="row2">
+                    <label class="field"><span>Customer</span><div class="field__box"><input name="customer" placeholder="Northwind" autocomplete="off"></div></label>
+                    <label class="field"><span>Status</span><div class="field__box"><select name="status"><option>Open</option><option>Paid</option></select></div></label>
+                </div>
+                <label class="field"><span>Note</span><div class="field__box"><textarea name="note" rows="2" placeholder="Anything the packer should know"></textarea></div><small>Shown on the packing slip.</small></label>
+                <label class="slider"><span>Discount<b>10%</b></span><input type="range" min="0" max="50" value="10" style="--p:20%"></label>
+                <label class="tog"><span>Send a receipt</span><input class="tog__in" type="checkbox" role="switch" checked></label>
+                <label class="tog"><span>Gift wrap</span><input class="tog__in" type="checkbox" role="switch"></label>
+                <div class="seg plain" role="radiogroup" aria-label="Delivery"><label><input type="radio" name="d" checked>Standard</label><label><input type="radio" name="d">Express</label><label><input type="radio" name="d">Pickup</label></div>
+                <label class="cb"><input type="checkbox"><i></i></label>
+                <div class="actions"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Save order</button></div>
+            </form>
+        </section>
+
+        <section class="holder">
+            <header class="holder__h"><div><h3>Accordion</h3><p>The native details element.</p></div></header>
+            <details class="acc" open><summary class="acc__h"><span><b>Shipping</b><small>Carriers and times</small></span><svg class="ico acc__c" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acc__b">Orders leave the warehouse on weekdays.</div></details>
+            <details class="acc"><summary class="acc__h"><span><b>Returns</b><small>Within 30 days</small></span><svg class="ico acc__c" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acc__b">Unused items can be sent back.</div></details>
+        </section>
+
+        <section class="holder">
+            <header class="holder__h"><div><h3>Look</h3><p>The same presets as the Vue settings page, as plain buttons.</p></div></header>
+            <div class="chips">
+                <button type="button" class="chip" data-glass-preset="neumorphic">Neuromorphic</button><button type="button" class="chip" data-glass-preset="glass">Glassmorphism</button><button type="button" class="chip" data-glass-preset="liquid">Liquid</button>
+                <button type="button" class="chip" data-glass-preset="deep">Deep</button><button type="button" class="chip" data-glass-preset="reflective">Reflective</button></div>
+            <div class="chips"><button type="button" class="chip" data-glass-bg="room">Room</button><button type="button" class="chip" data-glass-bg="dusk">Dusk</button><button type="button" class="chip" data-glass-bg="aurora">Aurora</button><button type="button" class="chip" data-glass-bg="paper">Paper</button></div>
+            <div class="chips"><button type="button" class="chip" data-glass-accent="#ff5a36">Orange</button><button type="button" class="chip" data-glass-accent="#3b6cf0">Blue</button><button type="button" class="chip" data-glass-accent="#2f9e8a">Teal</button><button type="button" class="chip" data-glass-accent="#a855f7">Violet</button></div>
+        </section>
+    </div></main>
+</div>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
+    <div class="sheet__grab"><i></i></div>
+    <header class="sheet__h"><h3 id="sheet-t">A sheet</h3><button type="button" class="icon-btn" data-glass-close aria-label="Close"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="sheet__b"><p>A native dialog: Escape closes it, focus stays inside.</p><div class="actions"><button type="button" class="btn primary" data-glass-close>Got it</button></div></div>
+</dialog>
+
+<script type="module">
+    import { glassLite } from '../../assets/js/glass/lite.js';
+    glassLite({storage: 'glass-plain-example'});
+</script>
+</body>
+</html>

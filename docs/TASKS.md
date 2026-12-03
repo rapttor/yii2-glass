@@ -12,4 +12,6 @@
 | todo | `Yii::t()` / message option for the interface texts (`en`, `sh`) | Sonnet |
 | todo | Trix and Quill advisories (`docs/VENDOR.md`) | Opus |
 | todo | Touch checks on a real phone: splitters, swipe, drag and drop, knobs | Sonnet |
+| done | The look without Vue: `docs/PLAIN.md`, `lite.js`, plain styles, Yii2 layout and `Config` (v1.1.0) | Sonnet |
+| todo | Plain recipes for more components (alerts, pagination text, dropdown without JS) when an app needs them | Sonnet |
 | done | Public demo on GitHub Pages (`demo/`, `.github/workflows/pages.yml`) | Sonnet |

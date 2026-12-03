@@ -1,0 +1,58 @@
+// Plain HTML: native elements styled like the Vue components, for server-rendered pages (docs/PLAIN.md). Everything here works without JavaScript,
+// except opening a <dialog> (lite.js does it with data-glass-open) and sliders keeping their fill (lite.js).
+$ease: cubic-bezier(.22, 1, .36, 1);
+$spring: cubic-bezier(.34, 1.56, .64, 1);
+
+.v4 {
+  // links and prose
+  a:not([class]) { color: var(--accent-c); font-weight: 600; text-underline-offset: 3px; }
+  :where(a[class]) { color: inherit; text-decoration: none; }   // a link with a class (brand, chip, button) is styled by that class, not by the browser
+  .prose { display: grid; gap: 10px; max-width: 70ch; line-height: 1.55; h1, h2, h3 { letter-spacing: -.02em; } ul, ol { margin: 0; padding-left: 1.2em; } code { padding: 1px 6px; border-radius: 6px; background: rgb(var(--text-rgb) / .1); font-size: .9em; } }
+
+  // segmented control and tabs as links or radios: the active one carries the accent
+  .seg.plain { > a, > label { position: relative; z-index: 1; display: grid; place-items: center; padding: 7px 14px; min-height: 36px; border-radius: 11px; font-size: 12.5px; font-weight: 650; color: var(--muted); text-decoration: none; cursor: pointer; transition: color .25s, background .25s;
+      input { position: absolute; opacity: 0; pointer-events: none; }
+      &.on, &[aria-current], &:has(input:checked) { color: var(--accent-ink); background: var(--accent-c); }
+      &:has(input:focus-visible) { outline: 2px solid var(--accent-c); outline-offset: 2px; } } }
+  // chips as links
+  a.chip { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+
+  // switch and radio
+  .tog .tog__in { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 999px; background: rgb(var(--text-rgb) / .22); cursor: pointer; transition: background .3s;
+    &::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .3); transition: transform .35s $spring; }
+    &:checked { background: var(--accent-c); &::after { transform: translateX(18px); } }
+    &:focus-visible { outline: 2px solid var(--accent-c); outline-offset: 2px; } &:disabled { opacity: .45; cursor: default; } }
+  .cb.radio i { border-radius: 50%; }
+  .cb { position: relative; }
+
+  // accordion on <details>
+  details.acc > summary { list-style: none; cursor: pointer; &::-webkit-details-marker { display: none; } }
+  details.acc[open] > summary .acc__c { transform: rotate(180deg); }
+  details.acc > summary:focus-visible { outline: 2px solid var(--accent-c); outline-offset: 2px; border-radius: var(--r-s); }
+
+  // modal sheet on <dialog class="sheet">
+  dialog.sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; border: 0; padding: 0 0 env(safe-area-inset-bottom); color: inherit; max-width: 100%; max-height: 88vh; overflow: hidden;
+    &:not([open]) { display: none; }
+    &::backdrop { background: rgb(0 0 0 / .35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    &[open] { display: flex; animation: g-rise .4s $ease; } }
+  @keyframes g-rise { from { transform: translateY(40px); opacity: 0; } }
+
+  // table
+  .gtable-wrap { overflow-x: auto; border-radius: var(--r-m); border: 1px solid var(--line); background: rgb(var(--text-rgb) / .04); }
+  table.gtable { width: 100%; border-collapse: collapse; font-size: 13.5px;
+    th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; border-bottom: 1px solid var(--line); }
+    td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+    tbody tr:first-child td { border-top: 0; } tbody tr:hover td { background: rgb(var(--text-rgb) / .05); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; } }
+
+  // Yii2 widgets (rapttor\glass\Config): ActiveForm fields, error text, pager
+  div.field > label { font-size: 12px; font-weight: 650; color: var(--muted); }
+  .field.has-error .field__box { border-color: var(--bad); }
+  .field__err { color: var(--bad); font-size: 12px; margin-left: 4px; }
+  ul.chips { list-style: none; margin: 0; padding: 0; li { display: contents; } li.on > .chip { background: var(--accent-c); color: var(--accent-ink); border-color: transparent; transform: scale(1.04); } }
+
+  // a link-style top bar for pages without the sidebar: brand, a scrolling row of links, actions
+  .glass-nav { min-width: 0; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+  .glass-flash { display: grid; gap: 8px; justify-items: center; margin: 8px 14px 0; .toast { max-width: 100%; } }
+  &.solid dialog.sheet { background: rgb(var(--tint) / .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
